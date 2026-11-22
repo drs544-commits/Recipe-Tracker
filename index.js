@@ -161,6 +161,12 @@ $(".recipe-card").on('dblclick', function(){
 
 });
 
+//function: sort recipes
+function sortRecipes(dropdown_elem){
+    
+}
+
+
 // to keep orginized / used for initializing webpage
 function main(){
     LoadRecipes();

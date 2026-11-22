@@ -305,6 +305,9 @@ button{
     border-radius:8px;
     font-size:.88rem
 }
+#sorting{
+    display: flex;
+}
 @media(max-width:850px){
     .stats{
         grid-template-columns:repeat(2,1fr)
