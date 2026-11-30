@@ -308,6 +308,12 @@ button{
 #sorting{
     display: flex;
 }
+#recipe-cards{
+    display: flex;
+}
+.card{
+    margin: 10px;
+}
 @media(max-width:850px){
     .stats{
         grid-template-columns:repeat(2,1fr)
@@ -322,7 +328,7 @@ button{
         font-size:6rem
     }
 }
-@media(max-width:600px){
+@media(max-width:840px){
     .header-inner{
         flex-wrap:wrap;
         padding:13px 18px

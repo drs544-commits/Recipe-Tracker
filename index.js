@@ -2,10 +2,11 @@
 // class for recipe information
 class Recipe {
     #isFavorite = false;
-    constructor(recipeName, ingredients, steps, category, cookingTime, image){
+    constructor(recipeName, ingredients, steps, category, cookingTime, image, date){
         this.recipeName = recipeName;
         this.ingredients = ingredients;
         this.steps = steps;
+        this.date = date;
         this.category = category;
         this.cookingTime = cookingTime;
         this.image = image;
@@ -30,7 +31,7 @@ class Recipe {
 //Dyllon: Task 1: enable form to create recipe card with javascript
 
 const dialog = document.getElementById("recipeDialog");
-
+let recipes = [];
 // calls main
 main();
 
@@ -55,6 +56,8 @@ $("#addRecipeForm").on('submit', function(event){
 
 // addRecipe form submition
 function createRecipe(){
+    const date_added = new Date();
+    console.log(date_added);
     // create recipe object
     var newRecipe = new Recipe(
         $("input[name='recipe-name']").val(),
@@ -62,18 +65,21 @@ function createRecipe(){
         $("textarea[name='steps']").val().split("\n"),
         $("input[name='category']").val(),
         $("input[name='cooking-time']").val(),
-        $("select[name='image']").val()
+        $("select[name='image']").val(),
+        date_added
     );
     //clear the array for the steps and ingredients
     curSteps = [];
     curIngredients = [];
     // add the recipe to the page
+    recipes.push(newRecipe);
     addRecipe(newRecipe);
 }
 
 //Dyllon: task4: create a recipe card and add to the list of recipes
 //adding a recipe object to the page 
 function addRecipe(newRecipe){
+    var local_date = new Date(newRecipe.date);
     // build pieces of card
     var recipeCard = $("<div></div>", {
         class: " card recipe-card",
@@ -99,6 +105,10 @@ function addRecipe(newRecipe){
         text: "Cooking Time(minutes): " + newRecipe.cookingTime,
         class: "card-text"
     });
+    var date_added = $("<p></p>",{
+        text: "Date added: " + local_date.toLocaleDateString(),
+        class: "card-text"
+    });
     var deleteButton = $("<button></button>",{
         text: "Delete",
         class: "btn delete"
@@ -107,19 +117,23 @@ function addRecipe(newRecipe){
     $(cardBody).append(cardTitle);
     $(cardBody).append(category);
     $(cardBody).append(cookingTime);
+    $(cardBody).append(date_added);
     $(cardBody).append(deleteButton);    
     $(recipeCard).append(cardImg);    
     $(recipeCard).append(cardBody);    
     //inject card element
     $("#recipe-cards").prepend(recipeCard);
+    //check if the item had already been in local storage or not
+    if (localStorage.getItem(newRecipe.recipeName) == null){
+        //Corbin Task1: research and apply how to allow a user to save where they left off
+        // placed here to place the recipe at the top of local storage
+        //convert the recipie to a string with JSON
+        let recipeString = JSON.stringify(newRecipe);
+        // store the recipe in local storage, the first argument is uses the recipe name as the key,
+        //The second argument saves the recipe object string into the local storage
+        localStorage.setItem(newRecipe.recipeName, recipeString);
+    }
     
-    //Corbin Task1: research and apply how to allow a user to save where they left off
-    // placed here to place the recipe at the top of local storage
-    //convert the recipie to a string with JSON
-    let recipeString = JSON.stringify(newRecipe);
-    // store the recipe in local storage, the first argument is uses the recipe name as the key,
-    //The second argument saves the recipe object string into the local storage
-    localStorage.setItem(newRecipe.recipeName, recipeString);
 }
 
 //function to load the recipies from the local storage
@@ -133,8 +147,8 @@ function LoadRecipes() {
             //This turns the string back into a recipe object
             var recipe = JSON.parse(value);
             //add the recipe to the page
+            recipes.push(recipe);
             addRecipe(recipe);
-            
         }
     }
 
@@ -161,11 +175,62 @@ $(".recipe-card").on('dblclick', function(){
 
 });
 
+
+
+
 //function: sort recipes
-function sortRecipes(dropdown_elem){
-    
+function sortRecipes(){
+    switch ($("#sort-select").val()){
+        case "alphabet":
+            //regular subtraction doesnt work when comparing strings so we have to use a return for them
+            recipes.sort((a,b) => {
+                if (a.recipeName.toUpperCase() < b.recipeName.toUpperCase()) return 1;
+                if (a.recipeName.toUpperCase() > b.recipeName.toUpperCase()) return -1;
+            })
+            break;
+        case "cooktime":
+            recipes.sort((a,b) => parseInt(b.cookingTime) - parseInt(a.cookingTime));
+            break;
+        case "mostRecent":
+            recipes.sort((a,b) => new Date(a.date) - new Date(b.date));
+            break;
+        case "oldest":
+            recipes.sort((a,b) => new Date(b.date) - new Date(a.date));
+            break;
+        default:
+            recipes.sort((a,b) => new Date(b.date) - new Date(a.date));
+            break
+    }
+    //delete the current recipe cards on the html
+    //empty clears all childeren from an html element
+    $("#recipe-cards").empty();
+    //add each of the cards back
+    for (let i = 0; i < recipes.length; i++){
+        addRecipe(recipes[i]);
+    }
+
 }
 
+//search for recipies in the searchbar
+function search_for_recipe(){
+    let search_input = $("#search_bar").val();
+    //clear the recipies already displayed
+    $("#recipe-cards").empty();
+    if (search_input != ""){
+
+        for(let i = 0; i < recipes.length; i++){
+            if (recipes[i].recipeName.toUpperCase().includes(search_input.toUpperCase())){
+                addRecipe(recipes[i]);
+            }
+        }
+    }
+    else{
+        for (let i = 0; i < recipes.length; i++){
+            addRecipe(recipes[i]);
+        }
+    }
+
+}
 
 // to keep orginized / used for initializing webpage
 function main(){
