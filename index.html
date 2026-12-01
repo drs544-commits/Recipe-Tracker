@@ -39,7 +39,6 @@ All Recipes, Favorites.-->
             <a class="button primary" id="create-recipe-button" style="color: white;">Add Recipe</a>
           </div>
         </div>
-       
       </nav>
     </div>
   </header>
@@ -108,11 +107,12 @@ All Recipes, Favorites.-->
         </div>
         <div id = "sorting">
             <p>Sort recipies:</p>
-            <select>
-              <option>Default (Most recent added)</option>
-              <option>name (Alphabetical order)</option>
-              <option>Date added (last to first)</option>
-              <option>cooking time (shortest time first)</option>
+            <select id = "sort-select" onchange = "sortRecipes()">
+              <option selected disabled>Pick a sorting option</option>
+              <option value = "oldest"> old to new (oldest added first)</option>
+              <option value = "alphabet">name (Alphabetical order)</option>
+              <option value = "mostRecent">Date added (most recent)</option>
+              <option value = "cooktime">cooking time (shortest time first)</option>
             </select>
           </div>
       
