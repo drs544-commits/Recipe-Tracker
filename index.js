@@ -52,7 +52,6 @@ $("#addRecipeForm").on('submit', function(event){
     event.preventDefault();
 });
 
-
 // addRecipe form submition
 function createRecipe(){
     // create recipe object
@@ -60,7 +59,7 @@ function createRecipe(){
         $("input[name='recipe-name']").val(),
         $("textarea[name='ingredients']").val().split("\n"),
         $("textarea[name='steps']").val().split("\n"),
-        $("input[name='category']").val(),
+        $("select[name='category']").val(),
         $("input[name='cooking-time']").val(),
         $("select[name='image']").val()
     );
@@ -104,6 +103,7 @@ function addRecipe(newRecipe){
         class: "btn delete"
     });
     // build card element
+    console.log(newRecipe.recipeName)
     $(cardBody).append(cardTitle);
     $(cardBody).append(category);
     $(cardBody).append(cookingTime);

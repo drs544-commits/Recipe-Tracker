@@ -305,8 +305,11 @@ button{
     border-radius:8px;
     font-size:.88rem
 }
-#sorting{
-    display: flex;
+.nav-link{
+    color: black !important;
+}
+#site-navbar-title{
+    color: rgb(20, 70, 20)!important;
 }
 @media(max-width:850px){
     .stats{
