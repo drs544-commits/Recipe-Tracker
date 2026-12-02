@@ -10,6 +10,7 @@ class Recipe {
         this.cookingTime = cookingTime;
         this.image = image;
         this.serving = serving;
+        this.rating = 0;
         this.isFavorite = false;
     }
     getInfo() {
@@ -21,6 +22,7 @@ class Recipe {
         this.image + ", " +
         this.date + ", " +
         this.serving + ", " +
+        this.rating + ", " +
         this.isFavorite;
     }
 }
@@ -141,7 +143,32 @@ function addRecipe(newRecipe){
         localStorage.setItem(recipe.recipeName, recipeString);
         location.reload();
     });
-    var parts = [cardTitle, category, cookingTime, serving, date_added, deleteButton, favoriteButton];
+    // Mark Task 3: Create star rating buttons
+    const stars = $("<i></i>", {
+        class: "stars"
+    });
+    for (let i = 1; i <= 5; i++) {
+        const star = document.createElement("button");
+        star.type = "button";
+        star.className = "star-button";
+        star.textContent = newRecipe.rating >= i ? "★" : "☆";
+        star.setAttribute("aria-label", "Rate " + i + " stars");
+        star.setAttribute(
+            "aria-pressed",
+            String(i <= newRecipe.rating)
+        );
+        if (i <= newRecipe.rating) {
+            star.classList.add("selected");
+        }
+        $(star).on("click", function () {
+            newRecipe.rating = i;
+            let recipeString = JSON.stringify(newRecipe);
+            localStorage.setItem(newRecipe.recipeName, recipeString);
+            location.reload();
+        });
+        stars.append(star);
+    }
+    var parts = [cardTitle, category, cookingTime, serving, date_added, deleteButton, favoriteButton, stars];
     // build card element
     for(let i = 0; i < parts.length; i++){
         $(cardBody).append(parts[i]);
@@ -151,7 +178,7 @@ function addRecipe(newRecipe){
     //inject card element
     $("#recipe-cards").prepend(recipeCard);
     if(newRecipe.isFavorite){
-        var copy = $(recipeCard).clone(true).appendTo("#favoritesGrid");
+        $(recipeCard).clone(true).appendTo("#favoritesGrid");
     }
 }
 
