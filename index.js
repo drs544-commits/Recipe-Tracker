@@ -10,6 +10,7 @@ class Recipe {
         this.cookingTime = cookingTime;
         this.image = image;
         this.serving = serving;
+        this.rating = 0;
         this.isFavorite = false;
     }
     getInfo() {
@@ -21,6 +22,7 @@ class Recipe {
         this.image + ", " +
         this.date + ", " +
         this.serving + ", " +
+        this.rating + ", " +
         this.isFavorite;
     }
 }
@@ -141,7 +143,32 @@ function addRecipe(newRecipe){
         localStorage.setItem(recipe.recipeName, recipeString);
         location.reload();
     });
-    var parts = [cardTitle, category, cookingTime, serving, date_added, deleteButton, favoriteButton];
+    // Mark Task 3: Create star rating buttons
+    const stars = $("<i></i>", {
+        class: "stars"
+    });
+    for (let i = 1; i <= 5; i++) {
+        const star = document.createElement("button");
+        star.type = "button";
+        star.className = "star-button";
+        star.textContent = newRecipe.rating >= i ? "★" : "☆";
+        star.setAttribute("aria-label", "Rate " + i + " stars");
+        star.setAttribute(
+            "aria-pressed",
+            String(i <= newRecipe.rating)
+        );
+        if (i <= newRecipe.rating) {
+            star.classList.add("selected");
+        }
+        $(star).on("click", function () {
+            newRecipe.rating = i;
+            let recipeString = JSON.stringify(newRecipe);
+            localStorage.setItem(newRecipe.recipeName, recipeString);
+            location.reload();
+        });
+        stars.append(star);
+    }
+    var parts = [cardTitle, category, cookingTime, serving, date_added, deleteButton, favoriteButton, stars];
     // build card element
     for(let i = 0; i < parts.length; i++){
         $(cardBody).append(parts[i]);
@@ -151,7 +178,7 @@ function addRecipe(newRecipe){
     //inject card element
     $("#recipe-cards").prepend(recipeCard);
     if(newRecipe.isFavorite){
-        var copy = $(recipeCard).clone(true).appendTo("#favoritesGrid");
+        $(recipeCard).clone(true).appendTo("#favoritesGrid");
     }
 }
 
@@ -264,6 +291,127 @@ function search_for_recipe(){
         }
     }
 
+}
+// Task 4: Cooking Timer
+
+let timerInterval = null;
+let timeLeft = 0;
+
+function updateTimerDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+
+    document.getElementById("timerDisplay").textContent =
+        `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+}
+
+function controlTimer(action) {
+    const input = document.getElementById("timerMinutes");
+    const message = document.getElementById("timerMessage");
+
+    // Start timer
+    if (action === "start") {
+        if (timerInterval !== null) return;
+
+        if (!input.value || !input.checkValidity()) {
+            message.textContent = "Enter valid minutes.";
+            return;
+        }
+
+        if (timeLeft <= 0) {
+            timeLeft = Number(input.value) * 60;
+        }
+
+        input.disabled = true;
+        message.textContent = "Timer is running...";
+        updateTimerDisplay();
+
+        timerInterval = setInterval(function () {
+            timeLeft--;
+            updateTimerDisplay();
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                input.disabled = false;
+                message.textContent = "Time is up!";
+                alert("Cooking timer is finished!");
+            }
+        }, 1000);
+    }
+
+    // Pause timer
+    else if (action === "pause") {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        message.textContent = "Timer paused.";
+    }
+
+    // Reset timer
+    else if (action === "reset") {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        input.disabled = false;
+        timeLeft = 0;
+
+        document.getElementById("timerDisplay").textContent =
+            "00:00";
+
+        message.textContent = "Timer reset.";
+    }
+}
+
+// Connect buttons to the function
+document.getElementById("startTimer").addEventListener("click", function () {
+    controlTimer("start");
+});
+
+document.getElementById("pauseTimer").addEventListener("click", function () {
+    controlTimer("pause");
+});
+
+document.getElementById("resetTimer").addEventListener("click", function () {
+    controlTimer("reset");
+});
+
+
+//Mark task 3 filter category
+function CategoryFilter(){
+    $("#recipe-cards").empty();
+    $("#favoritesGrid").empty();
+    let categoryName;
+    switch ($("#filterCategory").val()){
+        case "Bre":
+            categoryName = "Breakfast";
+            break;
+        case "Lun":
+            categoryName = "Lunch";
+            break;
+        case "Din":
+            categoryName = "Dinner";
+            break;
+        case "Sna":
+            categoryName = "Snack"
+            break;
+        case "Des":
+            categoryName = "Dessert";
+            break;
+        default:
+            for(i = 0; i < recipes.length; i++)
+            {
+                addRecipe(recipes[i]);
+            }
+            return;
+
+    }
+    for(i = 0; i < recipes.length; i++)
+    {
+        if(recipes[i].category == categoryName)
+        {
+            addRecipe(recipes[i]);
+        }
+    }
+    
 }
 
 // to keep orginized / used for initializing webpage
