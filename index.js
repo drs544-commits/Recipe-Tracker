@@ -375,6 +375,45 @@ document.getElementById("resetTimer").addEventListener("click", function () {
 });
 
 
+//Mark task 3 filter category
+function CategoryFilter(){
+    $("#recipe-cards").empty();
+    $("#favoritesGrid").empty();
+    let categoryName;
+    switch ($("#filterCategory").val()){
+        case "Bre":
+            categoryName = "Breakfast";
+            break;
+        case "Lun":
+            categoryName = "Lunch";
+            break;
+        case "Din":
+            categoryName = "Dinner";
+            break;
+        case "Sna":
+            categoryName = "Snack"
+            break;
+        case "Des":
+            categoryName = "Dessert";
+            break;
+        default:
+            for(i = 0; i < recipes.length; i++)
+            {
+                addRecipe(recipes[i]);
+            }
+            return;
+
+    }
+    for(i = 0; i < recipes.length; i++)
+    {
+        if(recipes[i].category == categoryName)
+        {
+            addRecipe(recipes[i]);
+        }
+    }
+    
+}
+
 // to keep orginized / used for initializing webpage
 function main(){
     LoadRecipes();
