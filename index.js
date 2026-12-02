@@ -27,6 +27,8 @@ class Recipe {
 
 const dialog = document.getElementById("recipeDialog");
 let recipes = [];
+var numFav = 0;
+var curCategories = [];
 // calls main
 main();
 
@@ -83,6 +85,7 @@ function addRecipe(newRecipe){
         // store the recipe in local storage, the first argument is uses the recipe name as the key,
         //The second argument saves the recipe object string into the local storage
         localStorage.setItem(newRecipe.recipeName, recipeString);
+    }
     // build pieces of card
     var recipeCard = $("<div></div>", {
         class: " card recipe-card",
@@ -119,12 +122,15 @@ function addRecipe(newRecipe){
     var favoriteButton = $("<button></button>",{
         class: "btn favorite"
     });
+    favoriteButton.html(newRecipe.isFavorite ? "<i class='bi bi-star-fill'>Unfavorite</i>" : "<i class='bi bi-star'>Favorite</i>");
     favoriteButton.on("click", function() {
         //get the recipe name from the card
         let recipe = localStorage.getItem($(this).parent().children(".card-title").text());
         recipe = JSON.parse(recipe);
-        this.innerHTML = recipe.isFavorite ? "<i class='bi bi-star-fill'>Unfavorite</i>" : "<i class='bi bi-star'>Favorite</i>";
         recipe.isFavorite = !recipe.isFavorite;
+        this.innerHTML = recipe.isFavorite ? "<i class='bi bi-star-fill'>Unfavorite</i>" : "<i class='bi bi-star'>Favorite</i>";
+        let recipeString = JSON.stringify(recipe);
+        localStorage.setItem(recipe.recipeName, recipeString);
     });
     var parts = [cardTitle, category, cookingTime, date_added, deleteButton, favoriteButton];
     // build card element
@@ -135,8 +141,15 @@ function addRecipe(newRecipe){
     $(recipeCard).append(cardBody);
     //inject card element
     $("#recipe-cards").prepend(recipeCard);
+    if(newRecipe.isFavorite){
+        $("#favoritesGrid").prepend(recipeCard);
     }
-    
+}
+
+function updateStats(){
+    $("#totalRecipes").text(recipes.length);
+    $("#favoriteCount").text(numFav);
+    $("#categoryCount").text(curCategories.length);
 }
 
 //function to load the recipies from the local storage
@@ -151,7 +164,13 @@ function LoadRecipes() {
             var recipe = JSON.parse(value);
             //add the recipe to the page
             recipes.push(recipe);
-            addRecipe(loadedRecipe);
+            if (recipe.isFavorite) {
+                numFav++;
+            }
+            if (!curCategories.includes(recipe.category)) {
+                curCategories.push(recipe.category);
+            }
+            addRecipe(recipe);
         }
     }
 
@@ -238,5 +257,6 @@ function search_for_recipe(){
 // to keep orginized / used for initializing webpage
 function main(){
     LoadRecipes();
+    updateStats();
 }
 
