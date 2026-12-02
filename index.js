@@ -139,6 +139,7 @@ function addRecipe(newRecipe){
         this.innerHTML = recipe.isFavorite ? "<i class='bi bi-star-fill'>Unfavorite</i>" : "<i class='bi bi-star'>Favorite</i>";
         let recipeString = JSON.stringify(recipe);
         localStorage.setItem(recipe.recipeName, recipeString);
+        location.reload();
     });
     var parts = [cardTitle, category, cookingTime, serving, date_added, deleteButton, favoriteButton];
     // build card element
@@ -148,11 +149,9 @@ function addRecipe(newRecipe){
     $(recipeCard).append(cardImg);
     $(recipeCard).append(cardBody);
     //inject card element
+    $("#recipe-cards").prepend(recipeCard);
     if(newRecipe.isFavorite){
-        $("#favoritesGrid").prepend(recipeCard);
-    }
-    else{
-        $("#recipe-cards").prepend(recipeCard);
+        var copy = $(recipeCard).clone(true).appendTo("#favoritesGrid");
     }
 }
 
