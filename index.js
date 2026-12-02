@@ -1,7 +1,7 @@
 // Dyllon: task3 - create recipe onject
 // class for recipe information
 class Recipe {
-    constructor(recipeName, ingredients, steps, category, cookingTime, image, date){
+    constructor(recipeName, ingredients, steps, category, cookingTime, image, serving, date){
         this.recipeName = recipeName;
         this.ingredients = ingredients;
         this.steps = steps;
@@ -9,6 +9,7 @@ class Recipe {
         this.category = category;
         this.cookingTime = cookingTime;
         this.image = image;
+        this.serving = serving;
         this.isFavorite = false;
     }
     getInfo() {
@@ -19,6 +20,7 @@ class Recipe {
         this.cookingTime + ", " +
         this.image + ", " +
         this.date + ", " +
+        this.serving + ", " +
         this.isFavorite;
     }
 }
@@ -62,6 +64,7 @@ function createRecipe(){
         $("select[name='category']").val(),
         $("input[name='cooking-time']").val(),
         $("select[name='image']").val(),
+        $("input[name='servings']").val(),
         date_added
     );
     //clear the array for the steps and ingredients
@@ -75,6 +78,7 @@ function createRecipe(){
 //Dyllon: task4: create a recipe card and add to the list of recipes
 //adding a recipe object to the page 
 function addRecipe(newRecipe){
+    console.log();
     var local_date = new Date(newRecipe.date);
     //check if the item had already been in local storage or not
     if (localStorage.getItem(newRecipe.recipeName) == null){
@@ -115,6 +119,10 @@ function addRecipe(newRecipe){
         text: "Date added: " + local_date.toLocaleDateString(),
         class: "card-text"
     });
+    var serving = $("<p></p>",{
+        text: "serving size: " + newRecipe.serving,
+        class: "card-text"
+    });
     var deleteButton = $("<button></button>",{
         text: "Delete",
         class: "btn delete"
@@ -132,7 +140,7 @@ function addRecipe(newRecipe){
         let recipeString = JSON.stringify(recipe);
         localStorage.setItem(recipe.recipeName, recipeString);
     });
-    var parts = [cardTitle, category, cookingTime, date_added, deleteButton, favoriteButton];
+    var parts = [cardTitle, category, cookingTime, serving, date_added, deleteButton, favoriteButton];
     // build card element
     for(let i = 0; i < parts.length; i++){
         $(cardBody).append(parts[i]);
@@ -140,9 +148,11 @@ function addRecipe(newRecipe){
     $(recipeCard).append(cardImg);
     $(recipeCard).append(cardBody);
     //inject card element
-    $("#recipe-cards").prepend(recipeCard);
     if(newRecipe.isFavorite){
         $("#favoritesGrid").prepend(recipeCard);
+    }
+    else{
+        $("#recipe-cards").prepend(recipeCard);
     }
 }
 
@@ -189,7 +199,7 @@ $(document).on('click', '.delete', function(){
 });
 
 //Corbin Task5: sharing information from page to page
-$(".recipe-card").on('dblclick', function(){
+$("#recipe-cards").on('dblclick', '.recipe-card', function(){
     let recipeName = $(this).children(".card-body").children(".card-title").text();
     //open the recipe details page and pass the recipe name as an argument
     //the ? after the html page allows an argument to be passed to the next page and the encodeURI function makes the name into a safe string for the URL
@@ -226,6 +236,8 @@ function sortRecipes(){
     //delete the current recipe cards on the html
     //empty clears all childeren from an html element
     $("#recipe-cards").empty();
+    //empty favorites
+    $("#favoritesGrid").empty();
     //add each of the cards back
     for (let i = 0; i < recipes.length; i++){
         addRecipe(recipes[i]);
@@ -238,6 +250,7 @@ function search_for_recipe(){
     let search_input = $("#search_bar").val();
     //clear the recipies already displayed
     $("#recipe-cards").empty();
+    $("#favoritesGrid").empty();
     if (search_input != ""){
 
         for(let i = 0; i < recipes.length; i++){
