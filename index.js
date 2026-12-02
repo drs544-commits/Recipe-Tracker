@@ -1,7 +1,7 @@
 // Dyllon: task3 - create recipe onject
 // class for recipe information
 class Recipe {
-    constructor(recipeName, ingredients, steps, category, cookingTime, image, date){
+    constructor(recipeName, ingredients, steps, category, cookingTime, image, serving, date){
         this.recipeName = recipeName;
         this.ingredients = ingredients;
         this.steps = steps;
@@ -9,6 +9,7 @@ class Recipe {
         this.category = category;
         this.cookingTime = cookingTime;
         this.image = image;
+        this.serving = serving;
         this.isFavorite = false;
     }
     getInfo() {
@@ -19,6 +20,7 @@ class Recipe {
         this.cookingTime + ", " +
         this.image + ", " +
         this.date + ", " +
+        this.serving + ", " +
         this.isFavorite;
     }
 }
@@ -62,6 +64,7 @@ function createRecipe(){
         $("select[name='category']").val(),
         $("input[name='cooking-time']").val(),
         $("select[name='image']").val(),
+        $("input[name='servings']").val(),
         date_added
     );
     //clear the array for the steps and ingredients
@@ -75,6 +78,7 @@ function createRecipe(){
 //Dyllon: task4: create a recipe card and add to the list of recipes
 //adding a recipe object to the page 
 function addRecipe(newRecipe){
+    console.log();
     var local_date = new Date(newRecipe.date);
     //check if the item had already been in local storage or not
     if (localStorage.getItem(newRecipe.recipeName) == null){
@@ -115,6 +119,10 @@ function addRecipe(newRecipe){
         text: "Date added: " + local_date.toLocaleDateString(),
         class: "card-text"
     });
+    var serving = $("<p></p>",{
+        text: "serving size: " + newRecipe.serving,
+        class: "card-text"
+    });
     var deleteButton = $("<button></button>",{
         text: "Delete",
         class: "btn delete"
@@ -132,7 +140,7 @@ function addRecipe(newRecipe){
         let recipeString = JSON.stringify(recipe);
         localStorage.setItem(recipe.recipeName, recipeString);
     });
-    var parts = [cardTitle, category, cookingTime, date_added, deleteButton, favoriteButton];
+    var parts = [cardTitle, category, cookingTime, serving, date_added, deleteButton, favoriteButton];
     // build card element
     for(let i = 0; i < parts.length; i++){
         $(cardBody).append(parts[i]);

@@ -1,18 +1,15 @@
+// class for recipe information
 class Recipe {
-    #isFavorite = false;
-    constructor(recipeName, ingredients, steps, category, cookingTime, image){
+    constructor(recipeName, ingredients, steps, category, cookingTime, image,serving, date){
         this.recipeName = recipeName;
         this.ingredients = ingredients;
         this.steps = steps;
+        this.date = date;
         this.category = category;
         this.cookingTime = cookingTime;
         this.image = image;
-    }
-    getFavoriteStatus() {
-        return this.#isFavorite;
-    }
-    toggleFavoriteStatus() {
-        this.#isFavorite = !this.#isFavorite;
+        this.serving = serving;
+        this.isFavorite = false;
     }
     getInfo() {
         return this.recipeName + ", " +
@@ -21,7 +18,9 @@ class Recipe {
         this.category + ", " +
         this.cookingTime + ", " +
         this.image + ", " +
-        this.#isFavorite;
+        this.serving + ", " +
+        this.date + ", " +
+        this.isFavorite;
     }
 }
 
@@ -46,6 +45,14 @@ function addRecipe(newRecipe){
         text: "Cooking Time(minutes): " + newRecipe.cookingTime,
         class: "cooking-time"
     });
+    var cookingTime = $("<h3></h3>",{
+        text: "Cooking Time(minutes): " + newRecipe.cookingTime,
+        class: "cooking-time"
+    });
+    var serving = $("<h3></h3>",{
+        text: "Serving Size: " + newRecipe.serving,
+        class: "cooking-time"
+    });
     for (var i = 0; i < newRecipe.ingredients.length; i++){
         unorderedList.append($("<li></li>",{
             text: newRecipe.ingredients[i]
@@ -67,6 +74,7 @@ function addRecipe(newRecipe){
     $("#lesser-details").append(cardTitle);
     $("#lesser-details").append(category);    
     $("#lesser-details").append(cookingTime); 
+    $("#lesser-details").append(serving)
     $("#lesser-details").append(edit_button);
     $("#ingredients").append(unorderedList);    
     $("#instructions").append(orderedList);    
@@ -96,7 +104,7 @@ function initializeDialog(){
     //set the value for the name the same as the recipe name
     $("input[name='recipe-name']").val(recipe.recipeName);
     //set the value for the category to the same as the recipe category
-    $("input[name='category']").val(recipe.category);
+    $("select[name='category']").val(recipe.category);
     //set the value for the ingredients to the same as the recipe ingredients
     $("textarea[name='ingredients']").val(recipe.ingredients.join("\n"));
     //set the value for the steps to the same as the recipe steps
@@ -105,6 +113,8 @@ function initializeDialog(){
     $("input[name='cooking-time']").val(recipe.cookingTime);
     //set the value for the image to the same as the recipe image
     $("select[name='image']").val(recipe.image);
+    //set the value of the serving size to what user originally chose
+    $("input[name='servings']").val(recipe.serving)
 
 }
 
@@ -134,19 +144,22 @@ $("#createRecipeForm").on("submit", function(event) {
     editRecipe();
 });
 
+// addRecipe form submition
 function createRecipe(){
+    const date_added = new Date();
+    console.log(date_added);
     // create recipe object
     var newRecipe = new Recipe(
         $("input[name='recipe-name']").val(),
         $("textarea[name='ingredients']").val().split("\n"),
         $("textarea[name='steps']").val().split("\n"),
-        $("input[name='category']").val(),
+        $("select[name='category']").val(),
         $("input[name='cooking-time']").val(),
-        $("select[name='image']").val()
+        $("select[name='image']").val(),
+        $("input[name='servings']").val(),
+        date_added
     );
-    //clear the array for the steps and ingredients
-    curSteps = [];
-    curIngredients = [];
+    // add the recipe to the page
     return newRecipe;
 }
 
