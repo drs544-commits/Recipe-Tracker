@@ -183,6 +183,7 @@ function main(){
     addRecipe(recipe);
 }   
 
+//add an event listener so that recies can be displayed by caegory
 main();
 
 //Corbin task2 event listener for edit button
