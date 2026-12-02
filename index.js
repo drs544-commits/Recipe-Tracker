@@ -1,7 +1,6 @@
 // Dyllon: task3 - create recipe onject
 // class for recipe information
 class Recipe {
-    #isFavorite = false;
     constructor(recipeName, ingredients, steps, category, cookingTime, image, date){
         this.recipeName = recipeName;
         this.ingredients = ingredients;
@@ -10,12 +9,7 @@ class Recipe {
         this.category = category;
         this.cookingTime = cookingTime;
         this.image = image;
-    }
-    getFavoriteStatus() {
-        return this.#isFavorite;
-    }
-    toggleFavoriteStatus() {
-        this.#isFavorite = !this.#isFavorite;
+        this.isFavorite = false;
     }
     getInfo() {
         return this.recipeName + ", " +
@@ -24,7 +18,8 @@ class Recipe {
         this.category + ", " +
         this.cookingTime + ", " +
         this.image + ", " +
-        this.#isFavorite;
+        this.date + ", " +
+        this.isFavorite;
     }
 }
 
@@ -79,6 +74,15 @@ function createRecipe(){
 //adding a recipe object to the page 
 function addRecipe(newRecipe){
     var local_date = new Date(newRecipe.date);
+    //check if the item had already been in local storage or not
+    if (localStorage.getItem(newRecipe.recipeName) == null){
+        //Corbin Task1: research and apply how to allow a user to save where they left off
+        // placed here to place the recipe at the top of local storage
+        //convert the recipie to a string with JSON
+        let recipeString = JSON.stringify(newRecipe);
+        // store the recipe in local storage, the first argument is uses the recipe name as the key,
+        //The second argument saves the recipe object string into the local storage
+        localStorage.setItem(newRecipe.recipeName, recipeString);
     // build pieces of card
     var recipeCard = $("<div></div>", {
         class: " card recipe-card",
@@ -112,26 +116,25 @@ function addRecipe(newRecipe){
         text: "Delete",
         class: "btn delete"
     });
+    var favoriteButton = $("<button></button>",{
+        class: "btn favorite"
+    });
+    favoriteButton.on("click", function() {
+        //get the recipe name from the card
+        let recipe = localStorage.getItem($(this).parent().children(".card-title").text());
+        recipe = JSON.parse(recipe);
+        this.innerHTML = recipe.isFavorite ? "<i class='bi bi-star-fill'>Unfavorite</i>" : "<i class='bi bi-star'>Favorite</i>";
+        recipe.isFavorite = !recipe.isFavorite;
+    });
+    var parts = [cardTitle, category, cookingTime, date_added, deleteButton, favoriteButton];
     // build card element
-    console.log(newRecipe.recipeName)
-    $(cardBody).append(cardTitle);
-    $(cardBody).append(category);
-    $(cardBody).append(cookingTime);
-    $(cardBody).append(date_added);
-    $(cardBody).append(deleteButton);    
-    $(recipeCard).append(cardImg);    
-    $(recipeCard).append(cardBody);    
+    for(let i = 0; i < parts.length; i++){
+        $(cardBody).append(parts[i]);
+    }
+    $(recipeCard).append(cardImg);
+    $(recipeCard).append(cardBody);
     //inject card element
     $("#recipe-cards").prepend(recipeCard);
-    //check if the item had already been in local storage or not
-    if (localStorage.getItem(newRecipe.recipeName) == null){
-        //Corbin Task1: research and apply how to allow a user to save where they left off
-        // placed here to place the recipe at the top of local storage
-        //convert the recipie to a string with JSON
-        let recipeString = JSON.stringify(newRecipe);
-        // store the recipe in local storage, the first argument is uses the recipe name as the key,
-        //The second argument saves the recipe object string into the local storage
-        localStorage.setItem(newRecipe.recipeName, recipeString);
     }
     
 }
@@ -148,7 +151,7 @@ function LoadRecipes() {
             var recipe = JSON.parse(value);
             //add the recipe to the page
             recipes.push(recipe);
-            addRecipe(recipe);
+            addRecipe(loadedRecipe);
         }
     }
 
