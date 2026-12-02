@@ -228,7 +228,10 @@ function sortRecipes(){
     $("#recipe-cards").empty();
     //add each of the cards back
     for (let i = 0; i < recipes.length; i++){
-        addRecipe(recipes[i]);
+        if(recipes[i].isFavorite != true)
+        {
+            addRecipe(recipes[i]);
+        }
     }
 
 }
@@ -242,13 +245,19 @@ function search_for_recipe(){
 
         for(let i = 0; i < recipes.length; i++){
             if (recipes[i].recipeName.toUpperCase().includes(search_input.toUpperCase())){
-                addRecipe(recipes[i]);
+                if(recipes[i].isFavorite != true)
+                {
+                    addRecipe(recipes[i]);
+                }
             }
         }
     }
     else{
         for (let i = 0; i < recipes.length; i++){
-            addRecipe(recipes[i]);
+                if(recipes[i].isFavorite != true)
+                {
+                    addRecipe(recipes[i]);
+                }
         }
     }
 
