@@ -140,9 +140,11 @@ function addRecipe(newRecipe){
     $(recipeCard).append(cardImg);
     $(recipeCard).append(cardBody);
     //inject card element
-    $("#recipe-cards").prepend(recipeCard);
     if(newRecipe.isFavorite){
         $("#favoritesGrid").prepend(recipeCard);
+    }
+    else{
+        $("#recipe-cards").prepend(recipeCard);
     }
 }
 
@@ -226,12 +228,11 @@ function sortRecipes(){
     //delete the current recipe cards on the html
     //empty clears all childeren from an html element
     $("#recipe-cards").empty();
+    //empty favorites
+    $("#favoritesGrid").empty();
     //add each of the cards back
     for (let i = 0; i < recipes.length; i++){
-        if(recipes[i].isFavorite != true)
-        {
-            addRecipe(recipes[i]);
-        }
+        addRecipe(recipes[i]);
     }
 
 }
@@ -241,23 +242,18 @@ function search_for_recipe(){
     let search_input = $("#search_bar").val();
     //clear the recipies already displayed
     $("#recipe-cards").empty();
+    $("#favoritesGrid").empty();
     if (search_input != ""){
 
         for(let i = 0; i < recipes.length; i++){
             if (recipes[i].recipeName.toUpperCase().includes(search_input.toUpperCase())){
-                if(recipes[i].isFavorite != true)
-                {
-                    addRecipe(recipes[i]);
-                }
+                addRecipe(recipes[i]);
             }
         }
     }
     else{
         for (let i = 0; i < recipes.length; i++){
-                if(recipes[i].isFavorite != true)
-                {
-                    addRecipe(recipes[i]);
-                }
+            addRecipe(recipes[i]);
         }
     }
 
