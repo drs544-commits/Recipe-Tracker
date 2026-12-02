@@ -24,16 +24,17 @@ All Recipes, Favorites.-->
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">☰ <span class="sr-only">Toggle navigation</span></button>
       <nav class="navbar navbar-expand-lg navbar-dark container" aria-label="Main navigation">
         <a id = "site-navbar-title"class="navbar-brand fw-bold" aria-label="Food Recipe Tracker home" href="#top">🍽️Food Recipe Tracker</a>
-        <button class="navbar-toggler" type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#mainNav"
-        aria-controls="mainNav"
-        aria-expanded="false"
-        aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-        </button>
+      
         
         <div class="collapse navbar-collapse" id="mainNav">
+          <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
           <div class="navbar-nav ms-auto">
             <a class="nav-link" href="#recipes">All Recipes</a>
             <a class="nav-link" href="#timer">Cooking Timer</a>
@@ -119,7 +120,7 @@ All Recipes, Favorites.-->
       
       </div>
     <!-- Task 3: Recipe cards will display 1-5 star ratings -->
-      <div id="recipe-cards" class="row g-3" aria-live="polite"></div>
+      <div id="recipe-cards" class="recipe-grid" aria-live="polite"></div>
     <!--favorites section -->
     <section id="favorites" class="section" aria-labelledby="favoritesTitle">
       <div class="section-heading">
