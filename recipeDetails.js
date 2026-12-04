@@ -171,9 +171,98 @@ function getRecipeParam(recipeName){
     //return the recipe name parameter
     return parameter.get(recipeName)
 }
+//Mark  Task 4: Cooking Timer
+
+let timerInterval = null;
+let timeLeft = 0;
+
+function loadTimer() {
+    $("#timerMinutes").val(LoadRecipe(getRecipeParam('recipeName')).cookingTime); // Set the input value to the recipe's cooking time
+    $("#timerDisplay").text(LoadRecipe(getRecipeParam('recipeName')).cookingTime + ":00"); // Set the timer display to the recipe's cooking time
+}
+
+function updateTimerDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+
+    document.getElementById("timerDisplay").textContent =
+        `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+}
+
+function controlTimer(action) {
+    var input = document.getElementById("timerMinutes");
+    const message = document.getElementById("timerMessage");
+
+    // Start timer
+    if (action === "start") {
+        if (timerInterval !== null) return;
+
+        if (!input.value || !input.checkValidity()) {
+            message.textContent = "Enter valid minutes.";
+            return;
+        }
+
+        if (timeLeft <= 0) {
+            timeLeft = Number(input.value) * 60;
+        }
+
+        input.disabled = true;
+        message.textContent = "Timer is running...";
+        updateTimerDisplay();
+
+        timerInterval = setInterval(function () {
+            timeLeft--;
+            updateTimerDisplay();
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                input.disabled = false;
+                message.textContent = "Time is up!";
+                alert("Cooking timer is finished!");
+            }
+        }, 1000);
+    }
+
+    // Pause timer
+    else if (action === "pause") {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        message.textContent = "Timer paused.";
+    }
+
+    // Reset timer
+    else if (action === "reset") {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        input.disabled = false;
+        timeLeft = 0;
+
+        document.getElementById("timerDisplay").textContent =
+            (LoadRecipe(getRecipeParam('recipeName')).cookingTime + ":00");
+
+        message.textContent = "Timer reset.";
+    }
+}
+
+// Connect buttons to the function
+document.getElementById("startTimer").addEventListener("click", function () {
+    controlTimer("start");
+});
+
+document.getElementById("pauseTimer").addEventListener("click", function () {
+    controlTimer("pause");
+});
+
+document.getElementById("resetTimer").addEventListener("click", function () {
+    controlTimer("reset");
+});
+
+
 
 // to keep orginized / used for initializing webpage
 function main(){
+    loadTimer();
     //get the recipe_name passed as a parameter by the URL
     const recipe_name = getRecipeParam('recipeName');
     console.log("Stored recipe:", localStorage.getItem(recipe_name));

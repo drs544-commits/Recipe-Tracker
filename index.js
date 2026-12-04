@@ -132,6 +132,7 @@ function addRecipe(newRecipe){
     var favoriteButton = $("<button></button>",{
         class: "btn favorite"
     });
+    // Dyllon Task 2: implement a favorite button to mark recipes as favorites
     favoriteButton.html(newRecipe.isFavorite ? "<i class='bi bi-star-fill'>Unfavorite</i>" : "<i class='bi bi-star'>Favorite</i>");
     favoriteButton.on("click", function() {
         //get the recipe name from the card
@@ -143,10 +144,10 @@ function addRecipe(newRecipe){
         localStorage.setItem(recipe.recipeName, recipeString);
         location.reload();
     });
-    // Mark Task 3: Create star rating buttons
     const stars = $("<i></i>", {
         class: "stars"
     });
+    // Mark Task 3: Create star rating buttons
     for (let i = 1; i <= 5; i++) {
         const star = document.createElement("button");
         star.type = "button";
@@ -182,6 +183,7 @@ function addRecipe(newRecipe){
     }
 }
 
+// Dyllon Task 1: update the stats on the page
 function updateStats(){
     $("#totalRecipes").text(recipes.length);
     $("#favoriteCount").text(numFav);
@@ -237,6 +239,7 @@ $("#recipe-cards").on('dblclick', '.recipe-card', function(){
 
 
 //function: sort recipes
+//Corbin Task 2, 3, and 4: sort recipes by name, cooking time, and date added
 function sortRecipes(){
     switch ($("#sort-select").val()){
         case "alphabet":
@@ -272,6 +275,7 @@ function sortRecipes(){
 }
 
 //search for recipies in the searchbar
+//corbin Task 1: implement a search bar to filter recipes by name
 function search_for_recipe(){
     let search_input = $("#search_bar").val();
     //clear the recipies already displayed
@@ -292,7 +296,7 @@ function search_for_recipe(){
     }
 
 }
-// Task 4: Cooking Timer
+//Mark  Task 4: Cooking Timer
 
 let timerInterval = null;
 let timeLeft = 0;
@@ -375,7 +379,7 @@ document.getElementById("resetTimer").addEventListener("click", function () {
 });
 
 
-//Mark task 3 filter category
+//Mark task 2 filter category
 function CategoryFilter(){
     $("#recipe-cards").empty();
     $("#favoritesGrid").empty();
