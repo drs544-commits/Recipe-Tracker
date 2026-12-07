@@ -267,10 +267,8 @@ function sortRecipes(){
     $("#recipe-cards").empty();
     //empty favorites
     $("#favoritesGrid").empty();
-    //add each of the cards back
-    for (let i = 0; i < recipes.length; i++){
-        addRecipe(recipes[i]);
-    }
+    //filter the categories
+    CategoryFilter()
 
 }
 
