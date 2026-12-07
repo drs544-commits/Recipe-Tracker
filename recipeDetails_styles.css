@@ -56,6 +56,53 @@ ul{
 
 }
 
+
+/* Task 4: Cooking Timer */
+.timer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.timer-controls input {
+    width: 140px;
+}
+
+.timer-display {
+    font-size: 3rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin-top: 16px;
+}
+
+/* Footer */
+footer {
+    color: #556779;
+}
+
+/* Task 5: Mobile Responsive Design */
+@media (max-width: 576px) {
+
+    .panel {
+        padding: 17px;
+    }
+
+    .timer-controls input {
+        width: 100%;
+    }
+
+    .timer-controls button {
+        flex: 1 1 90px;
+    }
+
+    .timer-display {
+        font-size: 2.35rem;
+    }
+}
+
+
+
+
 @media (max-width: 600px){
     h1{
         font-size: xx-large !important;
