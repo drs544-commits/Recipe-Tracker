@@ -27,8 +27,34 @@
             <div id = "instructions" class = "col-sm-6 col-"><h4>Instructions</h4></div>
 
         </div>
-        
+        <section id="timer" class="panel mb-4" aria-labelledby="timer-title">
+        <h2 id="timer-title">Cooking Timer</h2>
+
+        <label for="timerMinutes" class="form-label">Set timer (minutes)</label>
+
+        <div class="timer-controls">
+            <input id="timerMinutes" class="form-control"
+            type="number" min="1" max="1440" step="1" value="10">
+
+            <button id="startTimer" class="btn btn-primary" type="button">
+            Start
+            </button>
+
+            <button id="pauseTimer" class="btn btn-outline-secondary" type="button">
+            Pause
+            </button>
+
+            <button id="resetTimer" class="btn btn-outline-danger" type="button">
+            Reset
+            </button>
         </div>
+
+        <p id="timerDisplay" class="timer-display mb-1" role="timer"></p>
+        <p id="timerMessage" role="status" aria-live="polite" class="mb-0">
+            Enter minutes above.
+        </p>
+        </section>
+
 
 
         <!--dialog-->
@@ -37,7 +63,7 @@
             <button id="closeDialog" class="close-button" type="button" aria-label="Close new recipe form">x</button>
             <form id="createRecipeForm" class="recipe-form row g-4">
                 <p class="eyebrow">Add to your collection</p>
-                <h2 id="addRecipeTitle">New Recipe</h2>
+                <h2 id="addRecipeTitle">Edit Recipe</h2>
                 <!--Recipe name -->
                 <div class="col-md-6">
                 <label for="recipeName" class="form-label">Recipe name</label>
