@@ -239,7 +239,7 @@ function controlTimer(action) {
         timeLeft = 0;
 
         document.getElementById("timerDisplay").textContent =
-            (LoadRecipe(getRecipeParam('recipeName')).cookingTime + ":00");
+            document.getElementById("timerMinutes").value + ":00";
 
         message.textContent = "Timer reset.";
     }
